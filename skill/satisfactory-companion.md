@@ -42,7 +42,7 @@ pathfinder list mam --tree caterium --json
 
 # Single-machine rate calculation
 pathfinder calc "Iron Rod" --rate 30 --json
-pathfinder calc iron_rod_default --rate 60 --clock 1.5 --json
+pathfinder calc iron_rod_default --rate 60 --clock 150 --json  # --clock takes a percentage: 150 = 150%
 
 # Full recursive production chain
 pathfinder chain "Computer" --rate 5 --json
@@ -187,7 +187,7 @@ Legend: ──MkN──> solid belt tier N  |  ══MkN══> pipe tier N  |  
 ## Satisfactory game context
 
 - Items per minute is the standard unit for all rates
-- Clock speed range: 0.01–2.50 (250% overclock with Power Shards)
+- Clock speed range: 1–250% (above 100% needs Power Shards). Two notations: `--clock` takes a percentage (`--clock 150`), while `clock_speed` in JSON output and factory files is a factor (`1.5` = 150%)
 - Power scales as `base_mw × clock^1.321928` — overclocking is power-expensive
 - Alternate recipes often have better ratios but require Hard Drive research in the MAM to unlock
 - Liquids (crude oil, water, fuel) flow in pipes; solids use belts — belt/pipe tier limits matter
