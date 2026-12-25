@@ -1870,7 +1870,7 @@
     "cycle_time_s": 12,
     "inputs": [
       {
-        "item": "uranium",
+        "item": "uranium_ore",
         "amount": 10
       },
       {
@@ -2170,21 +2170,21 @@
     "name": "Plutonium Pellet",
     "is_alternate": false,
     "machine": "particle_accelerator",
-    "cycle_time_s": 12,
+    "cycle_time_s": 60,
     "inputs": [
       {
-        "item": "uranium",
-        "amount": 15
+        "item": "non_fissile_uranium",
+        "amount": 100
       },
       {
-        "item": "sulfuric_acid",
-        "amount": 10
+        "item": "uranium_waste",
+        "amount": 25
       }
     ],
     "outputs": [
       {
         "item": "plutonium_pellet",
-        "amount": 10
+        "amount": 30
       }
     ],
     "unlock_tier": 8,
@@ -2276,35 +2276,6 @@
       {
         "item": "turbo_motor",
         "amount": 1
-      }
-    ],
-    "unlock_tier": 8,
-    "notes": ""
-  },
-  {
-    "id": "uranium_default",
-    "name": "Uranium",
-    "is_alternate": false,
-    "machine": "refinery",
-    "cycle_time_s": 12,
-    "inputs": [
-      {
-        "item": "uranium_ore",
-        "amount": 10
-      },
-      {
-        "item": "sulfuric_acid",
-        "amount": 4
-      }
-    ],
-    "outputs": [
-      {
-        "item": "uranium",
-        "amount": 3
-      },
-      {
-        "item": "sulfuric_acid",
-        "amount": 2
       }
     ],
     "unlock_tier": 8,
@@ -3524,7 +3495,7 @@
     ],
     "outputs": [
       {
-        "item": "uranium",
+        "item": "uranium_ore",
         "amount": 12
       }
     ],
@@ -7058,7 +7029,7 @@
     "cycle_time_s": 12,
     "inputs": [
       {
-        "item": "uranium",
+        "item": "uranium_ore",
         "amount": 5
       },
       {
@@ -7174,7 +7145,7 @@
     "cycle_time_s": 12,
     "inputs": [
       {
-        "item": "uranium",
+        "item": "uranium_ore",
         "amount": 5
       },
       {

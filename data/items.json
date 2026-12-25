@@ -73,7 +73,7 @@
   },
   {
     "id": "uranium_ore",
-    "name": "Uranium Ore",
+    "name": "Uranium",
     "category": "raw",
     "stack_size": 100,
     "sink_value": 35,
@@ -1564,14 +1564,5 @@
     "sink_value": 0,
     "is_raw": false,
     "notes": "Fuel for nuclear power plants. Radioactive. Produces Plutonium Waste."
-  },
-  {
-    "id": "uranium",
-    "name": "Uranium",
-    "category": "part",
-    "stack_size": 100,
-    "sink_value": 35,
-    "is_raw": false,
-    "notes": "Processed uranium from Uranium Ore via Refinery"
   }
 ]
