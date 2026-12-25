@@ -10,13 +10,13 @@ pub struct ProgressState {
     /// Individual milestone IDs that have been unlocked (e.g. "basic_steel_production")
     #[serde(default)]
     pub milestones: Vec<String>,
-    /// MAM node IDs that have been researched (e.g. "caterium_research")
+    /// MAM node IDs that have been researched (e.g. "caterium_quickwire")
     #[serde(default)]
     pub mam_nodes: Vec<String>,
     /// Space Elevator phases that have been submitted (1–5)
     #[serde(default)]
     pub space_elevator_phases: Vec<u32>,
-    /// Alternate recipe IDs found via Hard Drives (e.g. "alt_cast_screw")
+    /// Alternate recipe IDs found via Hard Drives (e.g. "alt_cast_screws")
     #[serde(default)]
     pub alternate_recipes: Vec<String>,
 }

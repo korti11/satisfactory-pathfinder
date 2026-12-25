@@ -179,7 +179,7 @@ enum ProgressTarget {
         /// Milestone id
         id: String,
     },
-    /// A MAM research node (by id, e.g. caterium_research)
+    /// A MAM research node (by id, e.g. caterium_quickwire)
     Mam {
         /// MAM node id
         id: String,
@@ -189,7 +189,7 @@ enum ProgressTarget {
         /// Phase number (1–5)
         number: u32,
     },
-    /// A Hard Drive alternate recipe (by id, e.g. alt_cast_screw)
+    /// A Hard Drive alternate recipe (by id, e.g. alt_cast_screws)
     Alt {
         /// Alternate recipe id (must start with alt_)
         id: String,
