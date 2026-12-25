@@ -509,6 +509,37 @@ fn sink_item_with_rate_returns_points_per_min() {
     assert!(result["points_per_min"].as_f64().unwrap() > 0.0);
 }
 
+#[test]
+fn sink_computer_returns_current_value() {
+    let output = pathfinder()
+        .args(["sink", "--item", "Computer", "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+
+    let result: serde_json::Value = serde_json::from_slice(&output).unwrap();
+    assert_eq!(result["sink_value"], 8352);
+}
+
+#[test]
+fn sink_list_contains_uranium_and_plutonium_fuel_rods_only() {
+    let output = pathfinder()
+        .args(["sink", "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+
+    let items: Vec<serde_json::Value> = serde_json::from_slice(&output).unwrap();
+    let sinkable = |id: &str| items.iter().any(|i| i["item"] == id);
+    assert!(sinkable("uranium_fuel_rod"));
+    assert!(sinkable("plutonium_fuel_rod"));
+    assert!(!sinkable("ficsonium_fuel_rod"));
+}
+
 // ---------------------------------------------------------------------------
 // nuclear
 // ---------------------------------------------------------------------------

@@ -85,7 +85,7 @@
     "name": "SAM",
     "category": "raw",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 20,
     "is_raw": true,
     "notes": "Strange Alien Metal. Mined from SAM nodes."
   },
@@ -148,7 +148,7 @@
     "name": "Beryl Nut",
     "category": "raw",
     "stack_size": 100,
-    "sink_value": 10,
+    "sink_value": 0,
     "is_raw": true,
     "notes": "Harvested from beryl nut bushes."
   },
@@ -156,8 +156,8 @@
     "id": "paleberry",
     "name": "Paleberry",
     "category": "raw",
-    "stack_size": 100,
-    "sink_value": 10,
+    "stack_size": 50,
+    "sink_value": 0,
     "is_raw": true,
     "notes": "Harvested from paleberry plants."
   },
@@ -166,7 +166,7 @@
     "name": "Bacon Agaric",
     "category": "raw",
     "stack_size": 50,
-    "sink_value": 10,
+    "sink_value": 0,
     "is_raw": true,
     "notes": "Harvested from bacon agaric mushrooms."
   },
@@ -337,7 +337,7 @@
     "name": "Ficsite Ingot",
     "category": "ingot",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 1936,
     "is_raw": false,
     "notes": "Phase 5 endgame ingot produced from Reanimated SAM in a Converter."
   },
@@ -436,7 +436,7 @@
     "name": "Smart Plating",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 413,
+    "sink_value": 520,
     "is_raw": false,
     "notes": "Space Elevator phase 1 component."
   },
@@ -445,7 +445,7 @@
     "name": "Copper Sheet",
     "category": "part",
     "stack_size": 200,
-    "sink_value": 22,
+    "sink_value": 24,
     "is_raw": false,
     "notes": "Rolled copper component."
   },
@@ -481,7 +481,7 @@
     "name": "Steel Beam",
     "category": "part",
     "stack_size": 200,
-    "sink_value": 24,
+    "sink_value": 64,
     "is_raw": false,
     "notes": "Structural steel component."
   },
@@ -517,7 +517,7 @@
     "name": "Encased Industrial Beam",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 632,
+    "sink_value": 528,
     "is_raw": false,
     "notes": "Steel beam encased in concrete."
   },
@@ -571,7 +571,7 @@
     "name": "Adaptive Control Unit",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 86120,
+    "sink_value": 76368,
     "is_raw": false,
     "notes": "Space Elevator phase 3 component."
   },
@@ -580,7 +580,7 @@
     "name": "Computer",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 17260,
+    "sink_value": 8352,
     "is_raw": false,
     "notes": "Advanced computing component."
   },
@@ -589,7 +589,7 @@
     "name": "Heavy Modular Frame",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 3524,
+    "sink_value": 10800,
     "is_raw": false,
     "notes": "Heavy-duty structural frame."
   },
@@ -643,7 +643,7 @@
     "name": "Assembly Director System",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 543520,
+    "sink_value": 500176,
     "is_raw": false,
     "notes": "Space Elevator phase 4 component."
   },
@@ -697,7 +697,7 @@
     "name": "Radio Control Unit",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 19600,
+    "sink_value": 32352,
     "is_raw": false,
     "notes": "Wireless communication component."
   },
@@ -706,7 +706,7 @@
     "name": "Supercomputer",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 99576,
+    "sink_value": 97352,
     "is_raw": false,
     "notes": "Advanced AI supercomputing unit."
   },
@@ -714,8 +714,8 @@
     "id": "cooling_system",
     "name": "Cooling System",
     "category": "part",
-    "stack_size": 50,
-    "sink_value": 3024,
+    "stack_size": 100,
+    "sink_value": 12006,
     "is_raw": false,
     "notes": "Thermal management component."
   },
@@ -724,7 +724,7 @@
     "name": "Copper Powder",
     "category": "part",
     "stack_size": 500,
-    "sink_value": 6,
+    "sink_value": 72,
     "is_raw": false,
     "notes": "Fine copper powder used in advanced recipes."
   },
@@ -742,7 +742,7 @@
     "name": "Empty Fluid Tank",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 225,
+    "sink_value": 170,
     "is_raw": false,
     "notes": "Larger container for packaging gases and advanced liquids."
   },
@@ -750,7 +750,7 @@
     "id": "encased_plutonium_cell",
     "name": "Encased Plutonium Cell",
     "category": "part",
-    "stack_size": 50,
+    "stack_size": 200,
     "sink_value": 0,
     "is_raw": false,
     "notes": "Radioactive plutonium fuel cell."
@@ -759,8 +759,8 @@
     "id": "encased_uranium_cell",
     "name": "Encased Uranium Cell",
     "category": "part",
-    "stack_size": 50,
-    "sink_value": 0,
+    "stack_size": 200,
+    "sink_value": 147,
     "is_raw": false,
     "notes": "Radioactive uranium fuel cell."
   },
@@ -787,7 +787,7 @@
     "name": "Magnetic Field Generator",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 16,
+    "sink_value": 11000,
     "is_raw": false,
     "notes": "Space Elevator phase 4 component."
   },
@@ -796,7 +796,7 @@
     "name": "Pressure Conversion Cube",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 255088,
     "is_raw": false,
     "notes": "Space Elevator phase 4 component."
   },
@@ -805,7 +805,7 @@
     "name": "Thermal Propulsion Rocket",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 728508,
     "is_raw": false,
     "notes": "Space Elevator phase 4 component."
   },
@@ -814,7 +814,7 @@
     "name": "Turbo Motor",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 153060,
+    "sink_value": 240496,
     "is_raw": false,
     "notes": "High-output motor for advanced applications."
   },
@@ -823,7 +823,7 @@
     "name": "Uranium Fuel Rod",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 43468,
     "is_raw": false,
     "notes": "Fuel for nuclear power plants."
   },
@@ -840,7 +840,7 @@
     "id": "non_fissile_uranium",
     "name": "Non-Fissile Uranium",
     "category": "part",
-    "stack_size": 200,
+    "stack_size": 500,
     "sink_value": 0,
     "is_raw": false,
     "notes": "Processed uranium that cannot sustain a chain reaction."
@@ -850,7 +850,7 @@
     "name": "Nuclear Pasta",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 538976,
     "is_raw": false,
     "notes": "Dense pasta-like nuclear material. Space Elevator phase 4."
   },
@@ -858,8 +858,8 @@
     "id": "iodine_infused_filter",
     "name": "Iodine-Infused Filter",
     "category": "part",
-    "stack_size": 100,
-    "sink_value": 2200,
+    "stack_size": 50,
+    "sink_value": 2274,
     "is_raw": false,
     "notes": "Advanced filter for Hazmat Suit in radioactive environments."
   },
@@ -867,8 +867,8 @@
     "id": "gas_filter",
     "name": "Gas Filter",
     "category": "part",
-    "stack_size": 100,
-    "sink_value": 230,
+    "stack_size": 50,
+    "sink_value": 608,
     "is_raw": false,
     "notes": "Filter cartridge for the Gas Mask."
   },
@@ -877,7 +877,7 @@
     "name": "Iron Rebar",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 4,
+    "sink_value": 8,
     "is_raw": false,
     "notes": "Used as ammunition in the Rebar Gun."
   },
@@ -886,7 +886,7 @@
     "name": "Stun Rebar",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 186,
     "is_raw": false,
     "notes": "Electrified rebar that stuns creatures."
   },
@@ -895,7 +895,7 @@
     "name": "Shatter Rebar",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 332,
     "is_raw": false,
     "notes": "Rebar that shatters on impact for area damage."
   },
@@ -904,7 +904,7 @@
     "name": "Explosive Rebar",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 360,
     "is_raw": false,
     "notes": "High-explosive rebar ammunition."
   },
@@ -921,7 +921,7 @@
     "id": "smokeless_powder",
     "name": "Smokeless Powder",
     "category": "part",
-    "stack_size": 200,
+    "stack_size": 100,
     "sink_value": 58,
     "is_raw": false,
     "notes": "Advanced propellant for rifle ammunition."
@@ -931,7 +931,7 @@
     "name": "Nobelisk",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 472,
+    "sink_value": 152,
     "is_raw": false,
     "notes": "Standard explosive device."
   },
@@ -940,7 +940,7 @@
     "name": "Cluster Nobelisk",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 1376,
     "is_raw": false,
     "notes": "Explosive that disperses cluster bomblets."
   },
@@ -949,7 +949,7 @@
     "name": "Gas Nobelisk",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 544,
     "is_raw": false,
     "notes": "Explosive that disperses toxic gas."
   },
@@ -958,7 +958,7 @@
     "name": "Nuke Nobelisk",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 19600,
     "is_raw": false,
     "notes": "Nuclear explosive device. Extremely powerful and radioactive."
   },
@@ -975,8 +975,8 @@
     "id": "homing_rifle_ammo",
     "name": "Homing Rifle Ammo",
     "category": "part",
-    "stack_size": 100,
-    "sink_value": 0,
+    "stack_size": 500,
+    "sink_value": 855,
     "is_raw": false,
     "notes": "Self-guided rifle ammunition."
   },
@@ -985,7 +985,7 @@
     "name": "Turbo Rifle Ammo",
     "category": "part",
     "stack_size": 500,
-    "sink_value": 0,
+    "sink_value": 120,
     "is_raw": false,
     "notes": "High-velocity rifle ammunition requiring Turbofuel."
   },
@@ -1012,7 +1012,7 @@
     "name": "SAM Fluctuator",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 1968,
     "is_raw": false,
     "notes": "Phase 5 component made from Reanimated SAM."
   },
@@ -1174,7 +1174,7 @@
     "name": "Packaged Oil",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 320,
+    "sink_value": 180,
     "is_raw": false,
     "notes": "Crude Oil packaged in an Empty Canister for belt transport."
   },
@@ -1210,7 +1210,7 @@
     "name": "Packaged Alumina Solution",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 510,
+    "sink_value": 160,
     "is_raw": false,
     "notes": "Alumina Solution packaged in an Empty Canister for belt transport."
   },
@@ -1219,7 +1219,7 @@
     "name": "Packaged Sulfuric Acid",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 310,
+    "sink_value": 152,
     "is_raw": false,
     "notes": "Sulfuric Acid packaged in an Empty Canister for belt transport."
   },
@@ -1237,7 +1237,7 @@
     "name": "Packaged Nitric Acid",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 412,
     "is_raw": false,
     "notes": "Nitric Acid packaged in an Empty Fluid Tank for belt transport."
   },
@@ -1246,7 +1246,7 @@
     "name": "Packaged Turbofuel",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 570,
     "is_raw": false,
     "notes": "Turbofuel packaged in an Empty Canister for belt transport."
   },
@@ -1255,7 +1255,7 @@
     "name": "Packaged Rocket Fuel",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 1028,
     "is_raw": false,
     "notes": "Rocket Fuel packaged in an Empty Fluid Tank for belt transport."
   },
@@ -1264,7 +1264,7 @@
     "name": "Packaged Ionized Fuel",
     "category": "part",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 5246,
     "is_raw": false,
     "notes": "Ionized Fuel packaged in an Empty Fluid Tank for belt transport."
   },
@@ -1273,7 +1273,7 @@
     "name": "Chainsaw",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 2760,
     "is_raw": false,
     "notes": "Tool for harvesting wood and leaves quickly. Uses Solid Biofuel."
   },
@@ -1282,7 +1282,7 @@
     "name": "Jetpack",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 16580,
     "is_raw": false,
     "notes": "Fuel-powered personal flight equipment. Uses Fuel or Turbofuel."
   },
@@ -1291,7 +1291,7 @@
     "name": "Hoverpack",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 265632,
     "is_raw": false,
     "notes": "Power grid-powered personal flight equipment."
   },
@@ -1300,7 +1300,7 @@
     "name": "Gas Mask",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 14960,
     "is_raw": false,
     "notes": "Protective mask for toxic gas environments. Consumes Gas Filters."
   },
@@ -1309,7 +1309,7 @@
     "name": "Hazmat Suit",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 54100,
     "is_raw": false,
     "notes": "Full protective suit for radioactive environments. Consumes Iodine-Infused Filters."
   },
@@ -1318,7 +1318,7 @@
     "name": "Blade Runners",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 4088,
     "is_raw": false,
     "notes": "Leg equipment for significantly increased movement speed."
   },
@@ -1327,7 +1327,7 @@
     "name": "Zipline",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 5284,
     "is_raw": false,
     "notes": "Equipment for traversing power lines as ziplines."
   },
@@ -1336,7 +1336,7 @@
     "name": "Rebar Gun",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 1968,
     "is_raw": false,
     "notes": "Ranged weapon that fires various rebar ammunition types."
   },
@@ -1345,7 +1345,7 @@
     "name": "Object Scanner",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 1400,
     "is_raw": false,
     "notes": "Handheld scanner for locating resources and items in the world."
   },
@@ -1353,8 +1353,8 @@
     "id": "portable_miner",
     "name": "Portable Miner",
     "category": "equipment",
-    "stack_size": 1,
-    "sink_value": 0,
+    "stack_size": 50,
+    "sink_value": 56,
     "is_raw": false,
     "notes": "Deployable manual mining device placed on resource nodes."
   },
@@ -1363,7 +1363,7 @@
     "name": "Nobelisk Detonator",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 6480,
     "is_raw": false,
     "notes": "Remote detonation device used with Nobelisk explosives."
   },
@@ -1372,7 +1372,7 @@
     "name": "Xeno-Basher",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 17800,
     "is_raw": false,
     "notes": "Upgraded melee weapon effective against wildlife."
   },
@@ -1381,7 +1381,7 @@
     "name": "Xeno-Zapper",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 1880,
     "is_raw": false,
     "notes": "Electric melee weapon for stunning and damaging creatures."
   },
@@ -1398,8 +1398,8 @@
     "id": "parachute",
     "name": "Parachute",
     "category": "equipment",
-    "stack_size": 10,
-    "sink_value": 0,
+    "stack_size": 1,
+    "sink_value": 6080,
     "is_raw": false,
     "notes": "Single-use deployable parachute for fall protection."
   },
@@ -1408,7 +1408,7 @@
     "name": "Rifle",
     "category": "equipment",
     "stack_size": 1,
-    "sink_value": 0,
+    "sink_value": 9480,
     "is_raw": false,
     "notes": "Ranged firearm that fires Rifle Ammo, Homing Ammo, and Turbo Rifle Ammo."
   },
@@ -1417,7 +1417,7 @@
     "name": "Reanimated SAM",
     "category": "special",
     "stack_size": 100,
-    "sink_value": 0,
+    "sink_value": 160,
     "is_raw": false,
     "notes": "Phase 5 material produced from SAM ore in a Converter."
   },
@@ -1425,8 +1425,8 @@
     "id": "time_crystal",
     "name": "Time Crystal",
     "category": "special",
-    "stack_size": 50,
-    "sink_value": 0,
+    "stack_size": 200,
+    "sink_value": 960,
     "is_raw": false,
     "notes": "Phase 5 temporal crystal produced from Diamonds in a Converter."
   },
@@ -1443,8 +1443,8 @@
     "id": "dark_matter_crystal",
     "name": "Dark Matter Crystal",
     "category": "special",
-    "stack_size": 50,
-    "sink_value": 0,
+    "stack_size": 200,
+    "sink_value": 1780,
     "is_raw": false,
     "notes": "Phase 5 concentrated dark matter crystal."
   },
@@ -1461,8 +1461,8 @@
     "id": "diamonds",
     "name": "Diamonds",
     "category": "special",
-    "stack_size": 100,
-    "sink_value": 0,
+    "stack_size": 200,
+    "sink_value": 240,
     "is_raw": false,
     "notes": "Phase 5 synthetic diamonds produced in a Converter."
   },
@@ -1471,7 +1471,7 @@
     "name": "Ficsite Trigon",
     "category": "special",
     "stack_size": 200,
-    "sink_value": 0,
+    "sink_value": 1291,
     "is_raw": false,
     "notes": "Phase 5 geometric component produced from Ficsite Ingots."
   },
@@ -1479,7 +1479,7 @@
     "id": "ficsonium",
     "name": "Ficsonium",
     "category": "special",
-    "stack_size": 50,
+    "stack_size": 100,
     "sink_value": 0,
     "is_raw": false,
     "notes": "Phase 5 exotic material produced from Plutonium Waste and SAM."
@@ -1489,7 +1489,7 @@
     "name": "Singularity Cell",
     "category": "special",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 114675,
     "is_raw": false,
     "notes": "Phase 5 extreme-density energy cell."
   },
@@ -1497,8 +1497,8 @@
     "id": "superposition_oscillator",
     "name": "Superposition Oscillator",
     "category": "special",
-    "stack_size": 50,
-    "sink_value": 0,
+    "stack_size": 100,
+    "sink_value": 37292,
     "is_raw": false,
     "notes": "Phase 5 quantum superposition oscillator."
   },
@@ -1506,8 +1506,8 @@
     "id": "neural_quantum_processor",
     "name": "Neural-Quantum Processor",
     "category": "special",
-    "stack_size": 50,
-    "sink_value": 0,
+    "stack_size": 100,
+    "sink_value": 248034,
     "is_raw": false,
     "notes": "Phase 5 quantum neural processing unit."
   },
@@ -1516,7 +1516,7 @@
     "name": "AI Expansion Server",
     "category": "special",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 597652,
     "is_raw": false,
     "notes": "Phase 5 AI infrastructure expansion component."
   },
@@ -1525,7 +1525,7 @@
     "name": "Alien Power Matrix",
     "category": "special",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 210,
     "is_raw": false,
     "notes": "Phase 5 alien energy matrix."
   },
@@ -1534,7 +1534,7 @@
     "name": "Ballistic Warp Drive",
     "category": "special",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 2895334,
     "is_raw": false,
     "notes": "Phase 5 FTL propulsion system component."
   },
@@ -1552,7 +1552,7 @@
     "name": "Biochemical Sculptor",
     "category": "special",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 301778,
     "is_raw": false,
     "notes": "Phase 5 biological engineering and sculpting component."
   },
@@ -1561,7 +1561,7 @@
     "name": "Plutonium Fuel Rod",
     "category": "part",
     "stack_size": 50,
-    "sink_value": 0,
+    "sink_value": 153184,
     "is_raw": false,
     "notes": "Fuel for nuclear power plants. Radioactive. Produces Plutonium Waste."
   }

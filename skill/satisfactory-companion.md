@@ -343,7 +343,7 @@ When asked what to prioritize sinking, or when a factory has surplus outputs:
 2. For specific items at a known rate, run `pathfinder sink --item X --rate R --json` for points/min
 3. Rank by `points/min` for "what earns me the most coupons right now"
 4. For efficiency (points per raw resource), divide points/min by the total raw resource input rate from a `chain` call
-5. Flag items with `sink_value = 0` — they cannot be sinked (nuclear waste, fuel rods, etc.)
+5. Flag items with `sink_value = 0` — they cannot be sinked (nuclear waste, Ficsonium Fuel Rods, fluids, etc.). Uranium and Plutonium Fuel Rods can be sinked
 
 ## Nuclear waste manager
 
