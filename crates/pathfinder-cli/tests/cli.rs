@@ -1,5 +1,6 @@
 use assert_cmd::Command;
 use predicates::prelude::*;
+use std::collections::HashSet;
 use std::path::PathBuf;
 
 /// Path to the shared data directory, resolved relative to this crate's manifest.
@@ -18,6 +19,32 @@ fn pathfinder() -> Command {
 
 fn pathfinder_embedded() -> Command {
     Command::cargo_bin("pathfinder").unwrap()
+}
+
+/// Sum the rate of every occurrence of `item` in a chain tree.
+fn total_rate(node: &serde_json::Value, item: &str) -> f64 {
+    let own = if node["item"] == item {
+        node["rate"].as_f64().unwrap()
+    } else {
+        0.0
+    };
+    own + node["children"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| total_rate(c, item))
+        .sum::<f64>()
+}
+
+/// Find the first node for `item` in a chain tree.
+fn find_node<'a>(node: &'a serde_json::Value, item: &str) -> Option<&'a serde_json::Value> {
+    if node["item"] == item {
+        return Some(node);
+    }
+    node["children"]
+        .as_array()?
+        .iter()
+        .find_map(|c| find_node(c, item))
 }
 
 // ---------------------------------------------------------------------------
@@ -204,6 +231,54 @@ fn list_machines_returns_json_array() {
         .stdout(predicate::str::starts_with("["));
 }
 
+#[test]
+fn list_recipes_reference_only_existing_items() {
+    // Known gaps, tracked in work package #129. Do not add new entries.
+    const KNOWN_MISSING: [(&str, &str); 8] = [
+        ("spitter_protein_default", "spitter_remains"),
+        ("pulse_nobelisk_default", "pulse_nobelisk"),
+        ("golden_factory_cart_crafted", "golden_factory_cart"),
+        ("factory_cart_crafted", "factory_cart"),
+        ("nutritional_inhaler_crafted", "medicinal_inhaler"),
+        ("vitamin_inhaler_crafted", "medicinal_inhaler"),
+        ("therapeutic_inhaler_crafted", "medicinal_inhaler"),
+        ("protein_inhaler_crafted", "medicinal_inhaler"),
+    ];
+
+    let list = |what: &str| -> Vec<serde_json::Value> {
+        let output = pathfinder()
+            .args(["list", what, "--json"])
+            .assert()
+            .success()
+            .get_output()
+            .stdout
+            .clone();
+        serde_json::from_slice(&output).unwrap()
+    };
+
+    let items = list("items");
+    let item_ids: HashSet<&str> = items.iter().map(|i| i["id"].as_str().unwrap()).collect();
+    let recipes = list("recipes");
+    assert!(!recipes.is_empty());
+
+    let mut unexpected = Vec::new();
+    for recipe in &recipes {
+        let recipe_id = recipe["id"].as_str().unwrap();
+        for side in ["inputs", "outputs"] {
+            for entry in recipe[side].as_array().unwrap() {
+                let item = entry["item"].as_str().unwrap();
+                if !item_ids.contains(item) && !KNOWN_MISSING.contains(&(recipe_id, item)) {
+                    unexpected.push(format!("{recipe_id}: {item}"));
+                }
+            }
+        }
+    }
+    assert!(
+        unexpected.is_empty(),
+        "recipes reference missing items: {unexpected:?}"
+    );
+}
+
 // ---------------------------------------------------------------------------
 // calc
 // ---------------------------------------------------------------------------
@@ -272,6 +347,79 @@ fn chain_unknown_item_exits_with_error() {
         .args(["chain", "Nonexistent Item", "--rate", "10", "--json"])
         .assert()
         .failure();
+}
+
+#[test]
+fn chain_uranium_fuel_rod_uses_mined_uranium_directly() {
+    let output = pathfinder()
+        .args(["chain", "Uranium Fuel Rod", "--rate", "1", "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+
+    let tree: serde_json::Value = serde_json::from_slice(&output).unwrap();
+    assert!((total_rate(&tree, "uranium_ore") - 100.0).abs() < 0.001);
+
+    // Uranium goes straight into the cells, without a refining step in between
+    let cell = find_node(&tree, "encased_uranium_cell").unwrap();
+    let children = cell["children"].as_array().unwrap();
+    assert!(children.iter().any(|c| c["item"] == "uranium_ore"));
+}
+
+#[test]
+fn chain_plutonium_fuel_rod_consumes_uranium_waste() {
+    let output = pathfinder()
+        .args(["chain", "Plutonium Fuel Rod", "--rate", "1", "--json"])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+
+    let tree: serde_json::Value = serde_json::from_slice(&output).unwrap();
+    assert!((total_rate(&tree, "uranium_waste") - 200.0).abs() < 0.001);
+    assert_eq!(total_rate(&tree, "uranium_ore"), 0.0);
+
+    // 50/min goes directly into the pellets ...
+    let pellet = find_node(&tree, "plutonium_pellet").unwrap();
+    let direct = pellet["children"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["item"] == "uranium_waste")
+        .unwrap();
+    assert!((direct["rate"].as_f64().unwrap() - 50.0).abs() < 0.001);
+
+    // ... and 150/min into the non-fissile uranium
+    let non_fissile = find_node(pellet, "non_fissile_uranium").unwrap();
+    assert!((total_rate(non_fissile, "uranium_waste") - 150.0).abs() < 0.001);
+}
+
+#[test]
+fn chain_plutonium_fuel_rod_accepts_assumed_uranium_waste() {
+    // This is the command that `nuclear` suggests for waste processing
+    let output = pathfinder()
+        .args([
+            "chain",
+            "plutonium_fuel_rod",
+            "--rate",
+            "1",
+            "--assume",
+            "uranium_waste:40",
+            "--json",
+        ])
+        .assert()
+        .success()
+        .get_output()
+        .stdout
+        .clone();
+
+    let tree: serde_json::Value = serde_json::from_slice(&output).unwrap();
+    assert!(find_node(&tree, "non_fissile_uranium").is_some());
+    let waste = find_node(&tree, "uranium_waste").unwrap();
+    assert_eq!(waste["assumed"], true);
 }
 
 // ---------------------------------------------------------------------------
