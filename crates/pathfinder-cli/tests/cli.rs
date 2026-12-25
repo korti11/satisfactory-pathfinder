@@ -1817,3 +1817,261 @@ fn progress_lock_alt_removes_entry() {
 
     std::fs::remove_dir_all(&tmp).unwrap();
 }
+
+// ---------------------------------------------------------------------------
+// companion skill: every documented command must work
+// ---------------------------------------------------------------------------
+
+const SKILL_SUBCOMMANDS: [&str; 10] = [
+    "list",
+    "search",
+    "calc",
+    "chain",
+    "bottleneck",
+    "overclock",
+    "sink",
+    "nuclear",
+    "companion",
+    "progress",
+];
+
+/// A valid factory that produces no bottleneck issues.
+const SKILL_FACTORY: &str = r#"{
+  "id": "iron_rods", "name": "Iron Rods", "active": true,
+  "machines": [
+    { "id": "smelters", "machine": "smelter", "recipe": "iron_ingot_default",
+      "count": 1, "clock_speed": 1.0, "notes": "" },
+    { "id": "rods", "machine": "constructor", "recipe": "iron_rod_default",
+      "count": 2, "clock_speed": 1.0, "notes": "" }
+  ],
+  "inputs": [{ "item": "iron_ore", "rate": 30, "source": "node" }],
+  "outputs": [{ "item": "iron_rod", "rate": 30, "destination": "storage" }]
+}"#;
+
+/// Extract all pathfinder commands from the skill, with their line numbers and
+/// without the leading `pathfinder`. Covers lines in code blocks, inline code,
+/// and inline code that leaves out the program name (`chain <item> --rate ...`).
+/// Inline code with only a command name (`pathfinder calc`) is not a command.
+fn extract_skill_commands(markdown: &str) -> Vec<(usize, String)> {
+    let mut commands = Vec::new();
+    let mut in_code_block = false;
+    for (index, line) in markdown.lines().enumerate() {
+        if line.trim_start().starts_with("```") {
+            in_code_block = !in_code_block;
+            continue;
+        }
+        if in_code_block {
+            if let Some(command) = line.trim().strip_prefix("pathfinder ") {
+                commands.push((index + 1, command.to_string()));
+            }
+            continue;
+        }
+        // Every second part of a line split at backticks is inline code
+        for code in line.split('`').skip(1).step_by(2) {
+            let full_command = code.strip_prefix("pathfinder ");
+            let command = full_command.unwrap_or(code);
+            let Some((first, _)) = command.split_once(' ') else {
+                continue;
+            };
+            if full_command.is_some() || SKILL_SUBCOMMANDS.contains(&first) {
+                commands.push((index + 1, command.to_string()));
+            }
+        }
+    }
+    commands
+}
+
+/// Split a command like a shell would: quotes group words and ` #` starts a
+/// comment. Placeholders such as `<name terms>` stay in one piece.
+fn split_skill_command(command: &str) -> Vec<String> {
+    let mut args = Vec::new();
+    let mut current = String::new();
+    let mut in_quotes = false;
+    let mut in_placeholder = false;
+    for c in command.chars() {
+        match c {
+            '"' => in_quotes = !in_quotes,
+            '#' if current.is_empty() && !in_quotes => break,
+            ' ' if !in_quotes && !in_placeholder => {
+                if !current.is_empty() {
+                    args.push(std::mem::take(&mut current));
+                }
+            }
+            _ => {
+                in_placeholder = (in_placeholder || c == '<') && c != '>';
+                current.push(c);
+            }
+        }
+    }
+    if !current.is_empty() {
+        args.push(current);
+    }
+    args
+}
+
+/// Replace placeholders with real values, and factory paths with the test files.
+fn fill_skill_placeholders(args: &[String]) -> Result<Vec<String>, String> {
+    let mut filled = Vec::new();
+    for (i, arg) in args.iter().enumerate() {
+        let previous = if i == 0 { "" } else { args[i - 1].as_str() };
+        if matches!(previous, "--factory" | "--world") {
+            // Unless it is named factory.json, a path means the world file
+            let is_single = arg.rsplit('/').next() == Some("factory.json");
+            let file = if is_single {
+                "factory.json"
+            } else {
+                "factories.json"
+            };
+            filled.push(file.to_string());
+            continue;
+        }
+        let is_placeholder = arg.contains('<') || matches!(arg.as_str(), "N" | "X" | "R");
+        if !is_placeholder {
+            filled.push(arg.clone());
+            continue;
+        }
+        let value = match previous {
+            "--rate" => "10",
+            "--machines" | "--plants" => "2",
+            "--unlocks" => "foundry",
+            "--item" if args.iter().any(|a| a == "resources") => "iron_ore",
+            "--item" => "computer",
+            "milestone" => "basic_steel_production",
+            "mam" => "caterium_quickwire",
+            "phase" => "1",
+            "alt" => "alt_cast_screws",
+            "chain" => "computer",
+            "calc" | "overclock" => "iron_rod_default",
+            // Matches items, recipes and MAM nodes, so it works with every filter
+            "search" => "quickwire",
+            _ => return Err(format!("no test value for the placeholder '{arg}'")),
+        };
+        filled.push(value.to_string());
+    }
+    Ok(filled)
+}
+
+/// Run one command from the skill in `dir` against the embedded data.
+fn check_skill_command(command: &str, dir: &std::path::Path) -> Result<(), String> {
+    let args = fill_skill_placeholders(&split_skill_command(command))?;
+    let output = pathfinder_embedded()
+        .args(&args)
+        .current_dir(dir)
+        .env("HOME", dir)
+        .env("USERPROFILE", dir)
+        .output()
+        .unwrap();
+    if !output.status.success() {
+        return Err(String::from_utf8_lossy(&output.stderr).trim().to_string());
+    }
+
+    let value_of = |option: &str| {
+        let position = args.iter().position(|a| a == option)?;
+        args.get(position + 1).map(String::as_str)
+    };
+    // `--clock 1.5` is valid but means 1.5%, not 150%
+    if let Some(clock) = value_of("--clock").and_then(|c| c.parse::<f64>().ok()) {
+        if clock <= 2.5 {
+            return Err(format!("--clock {clock} is a factor, not a percentage"));
+        }
+    }
+    if !args.iter().any(|a| a == "--json") {
+        return Ok(());
+    }
+    let json: serde_json::Value =
+        serde_json::from_slice(&output.stdout).map_err(|e| format!("invalid JSON: {e}"))?;
+
+    // The CLI accepts some unknown IDs without an error, so check the result
+    let is_lookup = matches!(args[0].as_str(), "list" | "search" | "sink");
+    if is_lookup && json.as_array().is_some_and(|a| a.is_empty()) {
+        return Err("no results: unknown ID, category or search term".to_string());
+    }
+    if let Some((item, _)) = value_of("--assume").and_then(|a| a.split_once(':')) {
+        if !find_node(&json, item).is_some_and(|n| n["assumed"] == true) {
+            return Err(format!(
+                "--assume has no effect: '{item}' is not in the chain"
+            ));
+        }
+    }
+    if let Some(fuel) = value_of("--fuel") {
+        if json["waste_item"] != format!("{fuel}_waste") {
+            return Err(format!("unknown fuel '{fuel}'"));
+        }
+    }
+    Ok(())
+}
+
+/// Temporary directory with a single-factory file and a world file.
+fn skill_test_dir(suffix: &str) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!(
+        "pathfinder_skill_{}_{}",
+        suffix,
+        std::process::id()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("factory.json"), SKILL_FACTORY).unwrap();
+    std::fs::write(dir.join("factories.json"), format!("[{SKILL_FACTORY}]")).unwrap();
+    dir
+}
+
+#[test]
+fn skill_commands_are_accepted_by_the_cli() {
+    let skill = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("..")
+        .join("skill")
+        .join("satisfactory-companion.md");
+    let commands = extract_skill_commands(&std::fs::read_to_string(skill).unwrap());
+
+    // Guard against an extraction that silently finds nothing
+    for subcommand in SKILL_SUBCOMMANDS.iter().filter(|s| **s != "companion") {
+        assert!(
+            commands
+                .iter()
+                .any(|(_, c)| split_skill_command(c).iter().any(|a| a == subcommand)),
+            "no '{subcommand}' command found in the skill"
+        );
+    }
+
+    let dir = skill_test_dir("commands");
+    let failures: Vec<String> = commands
+        .iter()
+        .filter_map(|(line, command)| {
+            let error = check_skill_command(command, &dir).err()?;
+            Some(format!("line {line}: {command}\n    {error}"))
+        })
+        .collect();
+    std::fs::remove_dir_all(&dir).unwrap();
+
+    assert!(
+        failures.is_empty(),
+        "{} of {} skill commands failed:\n{}",
+        failures.len(),
+        commands.len(),
+        failures.join("\n")
+    );
+}
+
+#[test]
+fn skill_command_check_rejects_broken_commands() {
+    let dir = skill_test_dir("rejects");
+    for command in [
+        "list items --unknown-option --json",
+        "chain <item> --json",
+        "calc iron_rod_default --rate 60 --clock 1.5 --json",
+        "calc not_a_recipe --rate 60 --json",
+        "chain computer --rate 5 --assume not_an_item:10 --json",
+        "list items --item not_an_item --json",
+        "list milestones --unlocks not_a_machine --json",
+        "nuclear --plants 2 --fuel not_a_fuel --json",
+        "progress unlock mam not_a_node --json",
+        "progress unlock alt alt_not_a_recipe --json",
+        "bottleneck --factory <path> --json",
+    ] {
+        assert!(
+            check_skill_command(command, &dir).is_err(),
+            "should have been rejected: {command}"
+        );
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}

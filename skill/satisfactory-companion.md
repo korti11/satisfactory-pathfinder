@@ -47,7 +47,7 @@ pathfinder calc iron_rod_default --rate 60 --clock 150 --json  # --clock takes a
 # Full recursive production chain
 pathfinder chain "Computer" --rate 5 --json
 pathfinder chain modular_frame --rate 10 --no-alternates --json
-pathfinder chain "Reinforced Iron Plate" --rate 20 --assume iron_ingot:120 --json
+pathfinder chain "Reinforced Iron Plate" --rate 20 --assume iron_ingot:240 --json  # stops at iron_ingot; the amount is not checked
 
 # Factory bottleneck analysis
 pathfinder bottleneck --factory /path/to/factory.json --json
@@ -70,12 +70,12 @@ pathfinder nuclear --plants 2 --fuel plutonium --json
 pathfinder --progress-file progress.json progress show --json
 pathfinder --progress-file progress.json progress unlock milestone basic_steel_production --json
 pathfinder --progress-file progress.json progress lock milestone basic_steel_production --json
-pathfinder --progress-file progress.json progress unlock mam caterium_research --json
-pathfinder --progress-file progress.json progress lock mam caterium_research --json
+pathfinder --progress-file progress.json progress unlock mam caterium_quickwire --json
+pathfinder --progress-file progress.json progress lock mam caterium_quickwire --json
 pathfinder --progress-file progress.json progress unlock phase 1 --json
 pathfinder --progress-file progress.json progress lock phase 1 --json
-pathfinder --progress-file progress.json progress unlock alt alt_cast_screw --json
-pathfinder --progress-file progress.json progress lock alt alt_cast_screw --json
+pathfinder --progress-file progress.json progress unlock alt alt_cast_screws --json
+pathfinder --progress-file progress.json progress lock alt alt_cast_screws --json
 ```
 
 ## World progress
@@ -152,7 +152,7 @@ Keep blueprints readable — if the chain is deeper than 4 stages, split into a 
 
 When the user asks to visualise a factory from their world file:
 1. Read the factory JSON directly to get machine groups, inputs, and outputs
-2. Run `pathfinder bottleneck --factory <path> --json` to check for any issues to annotate on the diagram
+2. Run `pathfinder bottleneck --world <path to factories.json> --json` to check for any issues to annotate on the diagram. It checks every active factory in the file, so only use issues whose `factory` matches this factory's `id`
 3. Build the blueprint using the declared `inputs`, `machines` groups, and `outputs` from the JSON:
    - Input nodes (left edge): item name, rate, and source label
    - Machine boxes: recipe name, machine count, clock speed if not 1.0
@@ -182,7 +182,7 @@ Legend: ──MkN──> solid belt tier N  |  ══MkN══> pipe tier N  |  
 - Bottleneck issues with `"severity": "Critical"` are blocking problems; `"Warning"` are inefficiencies
 - `overclock` output: `feasible: false` means the target is impossible at 250% — use `machines_at_max_clock` instead
 - `overclock` output: `shards_per_machine` is 0–3; max overclock (250%) always needs 3 shards per machine
-- `nuclear` output: the `waste_processing_command` field gives the exact `chain` command to run for processing waste
+- `nuclear` output: the `waste_processing_command` field gives the `chain` command for processing waste. For uranium it still contains the placeholder `--rate <target>`; see "Nuclear waste manager" for how to choose the rate
 
 ## Satisfactory game context
 
@@ -246,7 +246,7 @@ Then generate a valid factory entry matching this schema and append it to the fi
       "recipe": "<recipe_id>",
       "count": <integer>,
       "clock_speed": <float>,
-      "notes": "<optional>"
+      "notes": "<required, may be empty>"
     }
   ],
   "inputs": [
@@ -259,7 +259,7 @@ Then generate a valid factory entry matching this schema and append it to the fi
 }
 ```
 
-After writing, run `pathfinder bottleneck --factory <path> --json` on the new entry to confirm no issues.
+After writing, run `pathfinder bottleneck --world <path to factories.json> --json` and confirm there are no issues whose `factory` is the new entry's `id`. Use `--world` because `factories.json` is an array; `--factory` only reads a file with a single factory object.
 
 ## Belt and pipe planner
 
@@ -349,7 +349,10 @@ When asked what to prioritize sinking, or when a factory has surplus outputs:
 
 When the user has nuclear power plants and asks about waste management:
 1. Run `pathfinder nuclear --plants N --json` to get all rates (waste/min, water extractors, power output)
-2. Copy the `waste_processing_command` from the output and run it to get the full downstream processing chain
+2. Get the full downstream processing chain from the `waste_processing_command` in the output:
+   - **Uranium**: the command contains `--rate <target>`, so do not run it as is. 1 Plutonium Fuel Rod/min uses 200 uranium waste/min, so the rate that uses up all waste is `waste_per_min / 200`. Example: 4 plants → 40 waste/min → 40 / 200 = 0.2 → `pathfinder chain plutonium_fuel_rod --rate 0.2 --assume uranium_waste:40 --json`
+   - **Plutonium**: the command is complete; run it as is and add `--json`
+   - `chain` ignores the amount given in `--assume` and does not limit the chain to it. To check the rate, add up the `rate` of all `uranium_waste` nodes in the result and compare the sum with `waste_per_min`
 3. For uranium waste → plutonium fuel rod chain: use Particle Accelerator and Blender machines
 4. Note that burning plutonium fuel rods produces plutonium waste (1/min per plant) which requires Tier 9 Ficsonium processing — run `pathfinder nuclear --plants N --fuel plutonium --json` to plan that stage
 5. Summarize: waste/min in, machines needed for processing, net power gain after processing power costs
@@ -450,7 +453,7 @@ Note: if the pipe has mixed horizontal and diagonal sections between vertical ru
 
 When the user asks which alternate recipes to prioritize from Hard Drive research:
 
-1. Run `pathfinder chain <current_item> --json` for their main production items to see which inputs are bottlenecks
+1. Run `pathfinder chain <current_item> --rate <target> --json` for their main production items to see which inputs are bottlenecks
 2. Run `pathfinder list recipes --item <item> --alternate --json` for each bottleneck item to find available alternates
 3. Run `pathfinder calc <alternate_id> --rate <target> --json` vs the default to compare machines, inputs, and power
 
