@@ -158,7 +158,7 @@ When the user asks to visualise a factory from their world file:
    - Machine boxes: recipe name, machine count, clock speed if not 1.0
    - Output nodes (right edge): item name, rate, and destination label
    - Infer belt/pipe tier needed for each connection from the rate and item category (liquid → pipe, solid → belt)
-4. Annotate any bottleneck issues inline — mark a machine group with `⚠` for Warning or `✗` for Critical
+4. Annotate any bottleneck issues inline — mark a machine group with `⚠` for `warning` or `✗` for `critical`
 5. Below the diagram, list the `notes` field from each machine group and the factory-level notes if present
 
 Example for a multi-output factory (like the oil factory):
@@ -175,11 +175,11 @@ Legend: ──MkN──> solid belt tier N  |  ══MkN══> pipe tier N  |  
 
 ## Interpreting pathfinder output
 
-- `machines_exact` — precise machines needed; always build `machines_needed` (rounded up)
-- `clock_speed` in calc output — what clock to run one machine at to hit exactly the target rate
+- `machines` — precise (fractional) number of machines needed; round it up to get the number to build
+- `clock_speed` in calc output — the clock that was passed with `--clock`, as a factor (1.0 if not given); `machines` is calculated for this clock. To find the clock for a fixed number of machines, use `overclock`
 - `power_mw` — total power draw at the given clock speed
-- Chain nodes with `"calc": null` are raw resources (mined, not produced); report their required extraction rate to the user
-- Bottleneck issues with `"severity": "Critical"` are blocking problems; `"Warning"` are inefficiencies
+- Chain nodes with `"recipe": null` are raw resources (mined, not produced); report their required extraction rate to the user. Exception: nodes with `"assumed": true` are supplied externally through `--assume`
+- Bottleneck issues with `"severity": "critical"` are blocking problems; `"warning"` are inefficiencies; `"info"` means a group produces more than the declared output
 - `overclock` output: `feasible: false` means the target is impossible at 250% — use `machines_at_max_clock` instead
 - `overclock` output: `shards_per_machine` is 0–3; max overclock (250%) always needs 3 shards per machine
 - `nuclear` output: the `waste_processing_command` field gives the `chain` command for processing waste. For uranium it still contains the placeholder `--rate <target>`; see "Nuclear waste manager" for how to choose the rate
@@ -305,7 +305,7 @@ When the user asks which alternate recipe to use, or mentions a constraint (e.g.
 4. Rank by the stated constraint; if no constraint given, rank by machines needed (fewer = better), then by raw resource diversity (fewer unique raws = simpler supply)
 5. Show a comparison table: recipe name, machines needed, key inputs per minute, power draw
 6. Mark each alternate as **[available]** if its id is in `alternate_recipes`, or **[locked]** if not yet found
-7. Note the unlock requirement for each alternate (Hard Drive research in the MAM from `notes` field)
+7. Note the unlock requirement for each alternate (Hard Drive research in the MAM)
 
 Prioritise available alternates in recommendations — the user can use them immediately. Flag if an alternate requires a machine not yet in `milestones`.
 
@@ -341,9 +341,9 @@ When the user asks "I have N machines, what clock speed for X/min?":
 When asked what to prioritize sinking, or when a factory has surplus outputs:
 1. Run `pathfinder sink --json` to get all sinkable items with their values
 2. For specific items at a known rate, run `pathfinder sink --item X --rate R --json` for points/min
-3. Rank by `points/min` for "what earns me the most coupons right now"
+3. Rank by `points_per_min` for "what earns me the most coupons right now"
 4. For efficiency (points per raw resource), divide points/min by the total raw resource input rate from a `chain` call
-5. Flag items with `sink_value = 0` — they cannot be sinked (nuclear waste, Ficsonium Fuel Rods, fluids, etc.). Uranium and Plutonium Fuel Rods can be sinked
+5. Flag items that cannot be sinked — `sink --json` leaves them out, and `sink --item X --json` returns `"sinkable": false` for them (nuclear waste, Ficsonium Fuel Rods, fluids, etc.). Uranium and Plutonium Fuel Rods can be sinked
 
 ## Nuclear waste manager
 
