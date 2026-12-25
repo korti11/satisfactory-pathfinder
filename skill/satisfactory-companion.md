@@ -137,8 +137,8 @@ Layout rules:
 
 Example format:
 ```
-[Iron Ore 120/min] ──Mk3──> [ Smelter ×2       ] ──Mk3──> [ Constructor ×1  ] ──Mk2──> [Iron Rod 30/min]
-                             [ 60/min each       ]          [ 30/min           ]
+[Iron Ore 30/min] ──Mk1──> [ Smelter ×1       ] ──Mk1──> [ Constructor ×2   ] ──Mk1──> [Iron Rod 30/min]
+                           [ 30/min           ]          [ 15/min each      ]
 ```
 
 For multi-stage chains with many branches, stack stages vertically per column and use indented sub-trees for clarity. Always include a legend beneath the diagram:
@@ -382,8 +382,8 @@ When designing a chain or validating a factory, automatically check for water an
 
 When the user asks how to set up a train route between two factories:
 1. Look up the item's `stack_size` from `pathfinder list items --json`
-2. Freight car capacity: `32 × stack_size` items per car for solids; 2400 m³ per car for liquids
-3. Ask for or estimate round-trip time (RtD) in minutes. Trains run at ~120 km/h automated; estimate `2 × (distance_km / 120) + station_dwell`. Station dwell ≈ time-to-fill the cars.
+2. Freight car capacity: `32 × stack_size` items per car for solids; 2400 m³ per car for liquids (since Satisfactory 1.2; 1600 m³ in earlier versions)
+3. Ask for or estimate round-trip time (RtD) in minutes. Trains run at ~120 km/h automated, which is 2 km per minute, so the round trip takes `distance_km` minutes of travel time (`distance_km` = one-way distance); estimate `distance_km + station_dwell`, with `station_dwell` in minutes. Station dwell ≈ time-to-fill the cars.
 4. Cars needed: `ceil(rate_per_min × RtD / car_capacity)`
 5. Actual throughput per platform is limited by belt speed and a 0.45 min loading lockout per stop:
    - If time-to-fill ≥ RtD: `throughput = (RtD - 0.45) / RtD × belt_speed`
@@ -466,10 +466,10 @@ When the user asks which alternate recipes to prioritize from Hard Drive researc
 **High-impact alternates worth prioritising early** (recommend these proactively if the user's chain includes the relevant items):
 - *Pure Iron/Copper/Caterium Ingot* — use water + Refinery instead of Smelter; roughly doubles ingot output per ore
 - *Electrode Circuit Board* — uses Rubber instead of Plastic; very efficient if rubber is in surplus
-- *Wet Concrete* — uses Water instead of Limestone; frees Limestone nodes for other uses
+- *Wet Concrete* — uses Water to halve the Limestone per Concrete (6 Limestone + 5 Water → 4 Concrete; the default needs 3 Limestone for 1); still needs Limestone, but frees some of it for other uses
 - *Recycled Plastic + Recycled Rubber* — feed each other's byproducts, drastically reducing Crude Oil waste
 - *Diluted Fuel* — uses Water to massively increase Fuel output from Heavy Oil Residue
-- *Steel Cast Plate* — produces Reinforced Iron Plate in a Foundry without Screws; much simpler supply chain
+- *Steel Cast Plate* — produces Iron Plate in a Foundry (1 Iron Ingot + 1 Steel Ingot → 3 Iron Plate); more plates per ingot than the default (3 Iron Ingot → 2 Iron Plate), but needs a steel supply
 - *Turbo Blend Fuel / Turbo Heavy Fuel* — better fuel efficiency for generator setups
 - *Instant Scrap* — simplifies Aluminum processing significantly
 
